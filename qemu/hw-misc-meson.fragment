@@ -1,0 +1,5 @@
+# Appended to hw/misc/meson.build by apply-to-qemu.sh.
+#
+# system_ss rather than softmmu_ss: the name changed in QEMU 8.2. On an older
+# tree substitute softmmu_ss.
+system_ss.add(when: 'CONFIG_AIACC', if_true: files('aiacc.c', 'aiacc_core.c'))

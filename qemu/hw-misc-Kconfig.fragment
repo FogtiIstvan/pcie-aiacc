@@ -1,0 +1,9 @@
+# Appended to hw/misc/Kconfig by apply-to-qemu.sh.
+#
+# The device is not selected by any board. It is a plug-in endpoint, so it
+# builds whenever PCI does and is instantiated with -device aiacc.
+
+config AIACC
+    bool
+    default y if PCI_DEVICES
+    depends on PCI
